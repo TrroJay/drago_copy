@@ -1,0 +1,24 @@
+name: ly_drago
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - numpy
+  - pandas
+  - omegaconf
+  - termcolor
+  - imageio-ffmpeg
+  - moviepy
+  - gym=0.26
+  - gymnasium
+  - pytorch=2.2.*
+  - pytorch-cuda=12.1
+  - torchaudio=2.2.*
+  - pip:
+      - dm-control==1.0.20
+      - minigrid==2.3.1
+      - wandb>=0.17
