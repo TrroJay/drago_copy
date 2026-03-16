@@ -5,14 +5,14 @@
 # Environment Settings
 # ============================================================================
 env: metaworld
-# Task format: "mw-<task_name>-v2"
-# Examples: mw-drawer-close-v2, mw-drawer-open-v2, mw-button-press-topdown-v2
-task: mw-drawer-close-v2
+# Task format: "mw-<task_name>-v3"
+# Examples: mw-drawer-close-v3, mw-drawer-open-v3, mw-button-press-topdown-v3
+task: cwt
 
 # Task list for continual learning
 tasks: 
-  - mw-drawer-close-v2
-  - mw-drawer-open-v2
+  - mw-hammer-v3  
+  - mw-push-wall-v3
 
 # Observation settings
 obs: state
@@ -27,7 +27,7 @@ action_repeat: 2
 episode_length: 100
 
 # Training steps (adjust based on your needs)
-train_steps: 500000
+train_steps: 200_000
 
 # Random seed
 seed: 1
@@ -75,8 +75,8 @@ per_alpha: 0.6
 per_beta: 0.4
 
 # Training settings
-seed_steps: 5000
-update_freq: 40
+seed_steps: 1000
+update_freq: 1
 grad_clip_norm: 20
 tau: 0.01
 
@@ -132,16 +132,16 @@ pre_rollout_steps: 100
 # Evaluation and Logging
 # ============================================================================
 # Evaluation frequency (in environment steps)
-eval_freq: 50000
+eval_freq: 10_000
 
 # Number of evaluation episodes
-num_episodes: 10
+num_episodes: 20
 
 # Logging and saving
-save_freq: 50000
+save_freq: 200_000
 save_video: false
 save_model: true
-save_image_freq: 10000
+save_image_freq: 200_000
 
 # Weights & Biases logging (optional)
 use_wandb: false
@@ -149,7 +149,7 @@ wandb_project: null
 wandb_entity: null
 
 # Experiment name
-exp_name: metaworld_drago
+exp_name: drago_test_1
 
 # ============================================================================
 # Task Management
