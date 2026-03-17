@@ -16,6 +16,7 @@ dense_reward: true
 task_idx: 0
 size: 27
 put_blocks: true
+coffee_tasks_list: []
 
 # planning
 iterations: 6
@@ -79,8 +80,8 @@ pre_rollout_steps: 100
 
 # wandb (insert your own)
 use_wandb: false
-wandb_project: null
-wandb_entity: null
+wandb_project: drago-metaworld
+wandb_entity: trrojay-nju
 
 # misc
 seed: 1

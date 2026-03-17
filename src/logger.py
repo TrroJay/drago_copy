@@ -83,7 +83,12 @@ class Logger(object):
 		self._log_dir = make_dir(log_dir)
 		self._model_dir = make_dir(self._log_dir / 'models')
 		self._save_model = cfg.save_model
-		self._group = cfg_to_group(cfg)
+		# Support custom group name from config, fallback to auto-generated
+		# If group is not specified, use format: {exp_name}_seed{seed}
+		if hasattr(cfg, 'group') and cfg.group is not None:
+			self._group = cfg.group
+		else:
+			self._group = f"{cfg.exp_name}_seed{cfg.seed}"
 		self._seed = cfg.seed
 		self._cfg = cfg
 		self._eval = []

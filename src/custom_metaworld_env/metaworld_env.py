@@ -39,7 +39,7 @@ class MetaWorldWrapper(gym.Wrapper):
         self.seed = cfg.seed
         
         # Configurable action repeat (default 2 to match TDMPC2)
-        self._action_repeat = cfg.get('action_repeat', 2)
+        self._action_repeat = getattr(cfg, 'action_repeat', 2)
 
     def reset(self, **kwargs):
         """Reset environment and return initial observation."""
@@ -63,6 +63,11 @@ class MetaWorldWrapper(gym.Wrapper):
             truncated: whether episode truncated
             info: additional info (as defaultdict)
         """
+        import torch
+        # Convert action to numpy if it's a tensor
+        if isinstance(action, torch.Tensor):
+            action = action.cpu().numpy()
+        
         reward = 0.0
         terminated = False
         truncated = False
@@ -118,7 +123,7 @@ def make_env(cfg):
         raise ValueError(f'Unknown task: {cfg.task} (converted to {env_id})')
     
     # Check observation type
-    obs_type = cfg.get('obs', 'state')
+    obs_type = getattr(cfg, 'obs', 'state')
     assert obs_type == 'state', f"MetaWorld only supports state observations, got {obs_type}"
     
     # Create the base environment

@@ -27,6 +27,12 @@ def parse_cfg(cfg_path: str) -> OmegaConf:
 			domain_path = cfg_path / 'tasks' / 'default.yaml'
 		domain_cfg = OmegaConf.load(domain_path)
 		base.merge_with(domain_cfg, cli)
+	elif base.get('task') == 'metaworld' or base.get('domain') == 'metaworld':
+		# Support explicit metaworld task specification
+		domain_path = cfg_path / 'tasks' / 'metaworld.yaml'
+		if os.path.exists(domain_path):
+			domain_cfg = OmegaConf.load(domain_path)
+			base.merge_with(domain_cfg, cli)
 
 	# Algebraic expressions
 	for k,v in base.items():
